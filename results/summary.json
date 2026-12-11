@@ -1,0 +1,449 @@
+{
+  "dataset": "NYC Citi Bike trip data, Jan 2025 (300k sample) + Dec 2024 (100k)",
+  "slice_rows": 10000,
+  "reps_per_cell": 20,
+  "benign": {
+    "no_change": {
+      "reps": 50,
+      "pass_rate": 0.96,
+      "warn_rate": 0.04,
+      "block_rate": 0.0
+    },
+    "natural_drift_dec_to_jan": {
+      "reps": 50,
+      "pass_rate": 0.0,
+      "warn_rate": 0.28,
+      "block_rate": 0.72
+    },
+    "new_station_0.2pct": {
+      "reps": 50,
+      "pass_rate": 0.48,
+      "warn_rate": 0.52,
+      "block_rate": 0.0
+    },
+    "added_column": {
+      "reps": 50,
+      "pass_rate": 1.0,
+      "warn_rate": 0.0,
+      "block_rate": 0.0
+    }
+  },
+  "sprt": {
+    "healthy_p=0.005": {
+      "p_true": 0.005,
+      "trials": 2000,
+      "asn_mean": 446.269,
+      "asn_median": 429.0,
+      "asn_p90": 637.0,
+      "frac_H1": 0.0,
+      "fixed_n": 1552
+    },
+    "at_p0=0.01": {
+      "p_true": 0.01,
+      "trials": 2000,
+      "asn_mean": 862.8295,
+      "asn_median": 706.0,
+      "asn_p90": 1537.0,
+      "frac_H1": 0.04,
+      "fixed_n": 1552
+    },
+    "midpoint_p=0.015": {
+      "p_true": 0.015,
+      "trials": 2000,
+      "asn_mean": 1300.7265,
+      "asn_median": 983.0,
+      "asn_p90": 2646.0,
+      "frac_H1": 0.557,
+      "fixed_n": 1552
+    },
+    "regressed_p=0.02": {
+      "p_true": 0.02,
+      "trials": 2000,
+      "asn_mean": 749.7755,
+      "asn_median": 603.5,
+      "asn_p90": 1510.1000000000001,
+      "frac_H1": 0.9505,
+      "fixed_n": 1552
+    },
+    "severe_p=0.05": {
+      "p_true": 0.05,
+      "trials": 2000,
+      "asn_mean": 128.0615,
+      "asn_median": 112.0,
+      "asn_p90": 223.10000000000014,
+      "frac_H1": 1.0,
+      "fixed_n": 1552
+    },
+    "fixed_horizon_n": 1552
+  },
+  "corruption": [
+    {
+      "bug": "unit_change",
+      "severity": 0.001,
+      "reps": 20,
+      "block_rate": 0.0,
+      "warn_rate": 0.0,
+      "pass_rate": 1.0
+    },
+    {
+      "bug": "unit_change",
+      "severity": 0.005,
+      "reps": 20,
+      "block_rate": 0.0,
+      "warn_rate": 0.05,
+      "pass_rate": 0.95
+    },
+    {
+      "bug": "unit_change",
+      "severity": 0.01,
+      "reps": 20,
+      "block_rate": 0.0,
+      "warn_rate": 0.05,
+      "pass_rate": 0.95
+    },
+    {
+      "bug": "unit_change",
+      "severity": 0.05,
+      "reps": 20,
+      "block_rate": 1.0,
+      "warn_rate": 0.0,
+      "pass_rate": 0.0
+    },
+    {
+      "bug": "unit_change",
+      "severity": 0.1,
+      "reps": 20,
+      "block_rate": 1.0,
+      "warn_rate": 0.0,
+      "pass_rate": 0.0
+    },
+    {
+      "bug": "timezone_shift",
+      "severity": 0.001,
+      "reps": 20,
+      "block_rate": 0.0,
+      "warn_rate": 0.0,
+      "pass_rate": 1.0
+    },
+    {
+      "bug": "timezone_shift",
+      "severity": 0.005,
+      "reps": 20,
+      "block_rate": 0.0,
+      "warn_rate": 0.05,
+      "pass_rate": 0.95
+    },
+    {
+      "bug": "timezone_shift",
+      "severity": 0.01,
+      "reps": 20,
+      "block_rate": 0.0,
+      "warn_rate": 0.1,
+      "pass_rate": 0.9
+    },
+    {
+      "bug": "timezone_shift",
+      "severity": 0.05,
+      "reps": 20,
+      "block_rate": 0.1,
+      "warn_rate": 0.1,
+      "pass_rate": 0.8
+    },
+    {
+      "bug": "timezone_shift",
+      "severity": 0.1,
+      "reps": 20,
+      "block_rate": 0.95,
+      "warn_rate": 0.05,
+      "pass_rate": 0.0
+    },
+    {
+      "bug": "duplicated_rows",
+      "severity": 0.001,
+      "reps": 20,
+      "block_rate": 0.0,
+      "warn_rate": 0.0,
+      "pass_rate": 1.0
+    },
+    {
+      "bug": "duplicated_rows",
+      "severity": 0.005,
+      "reps": 20,
+      "block_rate": 0.0,
+      "warn_rate": 1.0,
+      "pass_rate": 0.0
+    },
+    {
+      "bug": "duplicated_rows",
+      "severity": 0.01,
+      "reps": 20,
+      "block_rate": 1.0,
+      "warn_rate": 0.0,
+      "pass_rate": 0.0
+    },
+    {
+      "bug": "duplicated_rows",
+      "severity": 0.05,
+      "reps": 20,
+      "block_rate": 1.0,
+      "warn_rate": 0.0,
+      "pass_rate": 0.0
+    },
+    {
+      "bug": "duplicated_rows",
+      "severity": 0.1,
+      "reps": 20,
+      "block_rate": 1.0,
+      "warn_rate": 0.0,
+      "pass_rate": 0.0
+    },
+    {
+      "bug": "dropped_partition",
+      "severity": 0.001,
+      "reps": 20,
+      "block_rate": 0.0,
+      "warn_rate": 0.0,
+      "pass_rate": 1.0
+    },
+    {
+      "bug": "dropped_partition",
+      "severity": 0.005,
+      "reps": 20,
+      "block_rate": 0.05,
+      "warn_rate": 0.2,
+      "pass_rate": 0.75
+    },
+    {
+      "bug": "dropped_partition",
+      "severity": 0.01,
+      "reps": 20,
+      "block_rate": 1.0,
+      "warn_rate": 0.0,
+      "pass_rate": 0.0
+    },
+    {
+      "bug": "dropped_partition",
+      "severity": 0.05,
+      "reps": 20,
+      "block_rate": 1.0,
+      "warn_rate": 0.0,
+      "pass_rate": 0.0
+    },
+    {
+      "bug": "dropped_partition",
+      "severity": 0.1,
+      "reps": 20,
+      "block_rate": 1.0,
+      "warn_rate": 0.0,
+      "pass_rate": 0.0
+    },
+    {
+      "bug": "category_remap",
+      "severity": 0.001,
+      "reps": 20,
+      "block_rate": 0.0,
+      "warn_rate": 0.0,
+      "pass_rate": 1.0
+    },
+    {
+      "bug": "category_remap",
+      "severity": 0.005,
+      "reps": 20,
+      "block_rate": 0.0,
+      "warn_rate": 0.05,
+      "pass_rate": 0.95
+    },
+    {
+      "bug": "category_remap",
+      "severity": 0.01,
+      "reps": 20,
+      "block_rate": 0.0,
+      "warn_rate": 0.15,
+      "pass_rate": 0.85
+    },
+    {
+      "bug": "category_remap",
+      "severity": 0.05,
+      "reps": 20,
+      "block_rate": 1.0,
+      "warn_rate": 0.0,
+      "pass_rate": 0.0
+    },
+    {
+      "bug": "category_remap",
+      "severity": 0.1,
+      "reps": 20,
+      "block_rate": 1.0,
+      "warn_rate": 0.0,
+      "pass_rate": 0.0
+    },
+    {
+      "bug": "stale_frozen",
+      "severity": 0.001,
+      "reps": 20,
+      "block_rate": 0.0,
+      "warn_rate": 0.05,
+      "pass_rate": 0.95
+    },
+    {
+      "bug": "stale_frozen",
+      "severity": 0.005,
+      "reps": 20,
+      "block_rate": 0.0,
+      "warn_rate": 0.05,
+      "pass_rate": 0.95
+    },
+    {
+      "bug": "stale_frozen",
+      "severity": 0.01,
+      "reps": 20,
+      "block_rate": 0.0,
+      "warn_rate": 0.05,
+      "pass_rate": 0.95
+    },
+    {
+      "bug": "stale_frozen",
+      "severity": 0.05,
+      "reps": 20,
+      "block_rate": 0.0,
+      "warn_rate": 0.9,
+      "pass_rate": 0.1
+    },
+    {
+      "bug": "stale_frozen",
+      "severity": 0.1,
+      "reps": 20,
+      "block_rate": 1.0,
+      "warn_rate": 0.0,
+      "pass_rate": 0.0
+    },
+    {
+      "bug": "join_key_corruption",
+      "severity": 0.001,
+      "reps": 20,
+      "block_rate": 0.0,
+      "warn_rate": 0.1,
+      "pass_rate": 0.9
+    },
+    {
+      "bug": "join_key_corruption",
+      "severity": 0.005,
+      "reps": 20,
+      "block_rate": 0.55,
+      "warn_rate": 0.45,
+      "pass_rate": 0.0
+    },
+    {
+      "bug": "join_key_corruption",
+      "severity": 0.01,
+      "reps": 20,
+      "block_rate": 1.0,
+      "warn_rate": 0.0,
+      "pass_rate": 0.0
+    },
+    {
+      "bug": "join_key_corruption",
+      "severity": 0.05,
+      "reps": 20,
+      "block_rate": 1.0,
+      "warn_rate": 0.0,
+      "pass_rate": 0.0
+    },
+    {
+      "bug": "join_key_corruption",
+      "severity": 0.1,
+      "reps": 20,
+      "block_rate": 1.0,
+      "warn_rate": 0.0,
+      "pass_rate": 0.0
+    },
+    {
+      "bug": "null_injection",
+      "severity": 0.001,
+      "reps": 20,
+      "block_rate": 0.0,
+      "warn_rate": 0.05,
+      "pass_rate": 0.95
+    },
+    {
+      "bug": "null_injection",
+      "severity": 0.005,
+      "reps": 20,
+      "block_rate": 0.55,
+      "warn_rate": 0.45,
+      "pass_rate": 0.0
+    },
+    {
+      "bug": "null_injection",
+      "severity": 0.01,
+      "reps": 20,
+      "block_rate": 1.0,
+      "warn_rate": 0.0,
+      "pass_rate": 0.0
+    },
+    {
+      "bug": "null_injection",
+      "severity": 0.05,
+      "reps": 20,
+      "block_rate": 1.0,
+      "warn_rate": 0.0,
+      "pass_rate": 0.0
+    },
+    {
+      "bug": "null_injection",
+      "severity": 0.1,
+      "reps": 20,
+      "block_rate": 1.0,
+      "warn_rate": 0.0,
+      "pass_rate": 0.0
+    },
+    {
+      "bug": "lat_lng_swap",
+      "severity": 0.001,
+      "reps": 20,
+      "block_rate": 0.0,
+      "warn_rate": 0.0,
+      "pass_rate": 1.0
+    },
+    {
+      "bug": "lat_lng_swap",
+      "severity": 0.005,
+      "reps": 20,
+      "block_rate": 0.0,
+      "warn_rate": 0.0,
+      "pass_rate": 1.0
+    },
+    {
+      "bug": "lat_lng_swap",
+      "severity": 0.01,
+      "reps": 20,
+      "block_rate": 0.0,
+      "warn_rate": 0.15,
+      "pass_rate": 0.85
+    },
+    {
+      "bug": "lat_lng_swap",
+      "severity": 0.05,
+      "reps": 20,
+      "block_rate": 1.0,
+      "warn_rate": 0.0,
+      "pass_rate": 0.0
+    },
+    {
+      "bug": "lat_lng_swap",
+      "severity": 0.1,
+      "reps": 20,
+      "block_rate": 1.0,
+      "warn_rate": 0.0,
+      "pass_rate": 0.0
+    },
+    {
+      "bug": "schema_rename",
+      "severity": 1.0,
+      "reps": 20,
+      "block_rate": 1.0,
+      "warn_rate": 0.0,
+      "pass_rate": 0.0
+    }
+  ]
+}
